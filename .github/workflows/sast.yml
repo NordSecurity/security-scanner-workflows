@@ -3,26 +3,15 @@ on:
   workflow_call:
     inputs:
       project-action-path:
-        description: 'Path to the project specific action'
+        description: 'Path to the project-specific action'
         required: true
         type: string
-      unc-branch-enabled:
-        description: 'UNC branch enabled'
-        required: true
-        type: boolean
-        default: true
     secrets:
       SAST_ACTION_KEY:
         description: 'Key to access SAST action'
         required: true
-      UNC_ACTION_KEY:
-        description: 'Key to access UNC action'
-        required: true
       SAST_URL:
         description: 'SAST URL'
-        required: true
-      SAST_TEAM:
-        description: 'SAST Team'
         required: true
       SAST_USERNAME:
         description: 'SAST Username'
@@ -30,9 +19,7 @@ on:
       SAST_PASSWORD:
         description: 'SAST Password'
         required: true
-      SAST_CLIENT_SECRET:
-        description: 'SAST Client Secret'
-        required: true
+      
 env:
   action-path: |
     actions/${{ inputs.project-action-path }}/action.yml
@@ -80,12 +67,8 @@ jobs:
         run: |
           full_path=".github/workflows/sast/action/actions/$ACTION/action.yml"
           mv $full_path .github/workflows/sast/action/action.yml
-      - uses: ./.github/workflows/sast/action
+      - uses: ./.github/workflows/sast/action@coverity-sast-update
         with:
-          SAST_TEAM: ${{ secrets.SAST_TEAM }}
           SAST_URL: ${{ secrets.SAST_URL }}
           SAST_USERNAME: ${{ secrets.SAST_USERNAME }}
           SAST_PASSWORD: ${{ secrets.SAST_PASSWORD }}
-          SAST_CLIENT_SECRET: ${{ secrets.SAST_CLIENT_SECRET }}
-          UNC_ACTION_KEY: ${{ secrets.UNC_ACTION_KEY }}
-          UNC_BRANCH_ENABLED: ${{ inputs.unc-branch-enabled }}
