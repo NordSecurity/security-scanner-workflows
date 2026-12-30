@@ -37,12 +37,12 @@ jobs:
     runs-on: sast
     steps:
       - name: Checkout
-        uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 #v4.1.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
         with:
           ref: ${{github.event.pull_request.head.sha || github.ref}}
           persist-credentials: 'false' #By default, actions/checkout persists GIT credentials, we do not need this
       # Checking out SAST composite action
-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 #v4.1.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
         with: 
           repository: NordSecurity/sast-configs
           ref: main
@@ -52,7 +52,7 @@ jobs:
           sparse-checkout: |
             base/sast-action
       # Checking out only project configuration action
-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 #v4.1.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
         with: 
           repository: NordSecurity/sast-configs
           ref: main
